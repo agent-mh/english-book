@@ -1,0 +1,6 @@
+﻿*.docx
+*.zip
+원고_확인_필요.md
+CLAUDE.md
+__pycache__/
+.review/

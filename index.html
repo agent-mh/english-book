@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F5F6F2">
+<title>만들어진 영어 - 단어와 발음</title>
+<meta name="description" content="영어 단어를 눌러 발음을 듣고, 뜻을 가려서 스스로 확인하는 단어 학습 페이지">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="bar" id="bar">
+  <div class="bar-row">
+    <button class="menu" id="menu" type="button" aria-controls="nav" aria-expanded="false">목차</button>
+    <a class="brand" href="#/c1">만들어진 영어</a>
+    <form class="search" role="search" id="searchForm">
+      <label class="sr" for="q">단어나 뜻 찾기</label>
+      <input id="q" type="search" placeholder="단어나 뜻 찾기" autocomplete="off" spellcheck="false">
+    </form>
+  </div>
+  <div class="bar-row tools" role="group" aria-label="학습 설정">
+    <button class="tog" id="t-sound" type="button" aria-pressed="true">소리</button>
+    <button class="tog snd" id="t-hover" type="button" aria-pressed="false">마우스 올리면 읽기</button>
+    <button class="tog" id="t-cover" type="button" aria-pressed="false">뜻 가리기</button>
+    <button class="tog" id="t-known" type="button" aria-pressed="false">아는 단어 숨기기</button>
+    <label class="pick snd">읽는 속도
+      <select id="rate">
+        <option value="0.7">느리게</option>
+        <option value="0.9">보통</option>
+        <option value="1.1">빠르게</option>
+      </select>
+    </label>
+    <label class="pick snd" id="voiceWrap" hidden>목소리
+      <select id="voice"></select>
+    </label>
+  </div>
+  <p class="notice" id="notice" role="status" hidden></p>
+</header>
+
+<div class="shell">
+  <nav class="nav" id="nav" aria-label="목차"></nav>
+  <main class="main" id="main" tabindex="-1"></main>
+  <aside class="rail" aria-labelledby="rail-h">
+    <p class="rail-h" id="rail-h">신티에스 브랜드</p>
+    <ul class="rail-list">
+      <li><a class="brandcard" href="https://mommyloom.co.kr" target="_blank" rel="noopener"><img class="crop" src="assets/brands/mommyloom.png" alt="마미룸 (MOMMYLOOM)" width="827" height="827" loading="lazy"><span>마미룸</span></a></li>
+      <li><a class="brandcard" href="https://shinzu.co.kr" target="_blank" rel="noopener"><img src="assets/brands/shinzu.png" alt="신즈 (SHINZU)" width="417" height="120" loading="lazy"><span>신즈</span></a></li>
+      <li><a class="brandcard dark" href="https://www.nsrriding.co.kr" target="_blank" rel="noopener"><img src="assets/brands/nsr.png" alt="NSR" width="171" height="63" loading="lazy"><span>NSR</span></a></li>
+      <li><a class="brandcard dark" href="https://www.wolflaunch.co.kr" target="_blank" rel="noopener"><img src="assets/brands/wolflaunch.png" alt="울프라운치 (WOLFLAUNCH)" width="284" height="35" loading="lazy"><span>울프라운치</span></a></li>
+    </ul>
+    <p class="rail-note">이 사이트는 저자가 운영합니다. 소개로부터 받는 금전적 이익은 없습니다.</p>
+  </aside>
+</div>
+<div class="scrim" id="scrim"></div>
+
+<noscript><p class="nojs">이 페이지는 자바스크립트가 켜져 있어야 보여요.</p></noscript>
+<script src="data/book.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
