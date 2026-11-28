@@ -42,3 +42,7 @@ python3 tools/find_gaps.py "만들어_진_영어.docx" 원고_확인_필요.md
 세 번째 명령은 조사만 홀로 남은 문장(글자가 빠진 것으로 보이는 곳)을 찾아 줘요.
 
 책 제목은 `data/book.js`를 만들 때 `tools/convert.py` 맨 아래의 `'title'` 값에서 바꿀 수 있고, 화면 위쪽 이름은 `index.html`의 `brand`에서 바꿔요.
+
+## 저작권
+
+© 차민호. All rights reserved. 이 저장소가 공개되어 있어도 책 내용과 코드를 저자의 허락 없이 복제, 배포, 상업적으로 이용할 수 없어요. 자세한 내용은 [LICENSE](LICENSE)를 보세요. 브랜드 로고는 각 회사의 상표예요.
