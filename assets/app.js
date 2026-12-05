@@ -8,6 +8,15 @@
   const bar = document.getElementById('bar');
   const input = document.getElementById('q');
 
+  // each chapter has its own page (data/pages.js); a chapter without one is shown at ./#/cN
+  const PAGES = window.PAGES || {};
+  const pageCh = document.body.dataset.ch || 'c1';
+  const baseTitle = document.title;
+  const urlOf = (id, anchor) => PAGES[id]
+    ? PAGES[id] + (anchor ? '#' + anchor : '')
+    : './#/' + id + (anchor ? '/' + anchor : '');
+  const anchorHref = (id, anchor) => (id === pageCh && PAGES[id]) ? '#' + anchor : urlOf(id, anchor);
+
   const ICON = '<span class="ico-wrap"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>';
   const CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
@@ -251,7 +260,7 @@
       heads.forEach(h => {
         const li = el('li');
         const a = el('a', '', h.text);
-        a.href = '#/' + ch.id + '/h-' + h.n;
+        a.href = anchorHref(ch.id, 'h-' + h.n);
         li.append(a);
         ul.append(li);
       });
@@ -292,25 +301,26 @@
     const idx = chapters.indexOf(ch);
     const pager = el('div', 'pager');
     const prev = chapters[idx - 1], next = chapters[idx + 1];
-    if (prev) { const a = el('a', '', '이전: ' + prev.title); a.href = '#/' + prev.id; pager.append(a); } else pager.append(el('span'));
-    if (next) { const a = el('a', '', '다음: ' + next.title); a.href = '#/' + next.id; pager.append(a); }
+    if (prev) { const a = el('a', '', '이전: ' + prev.title); a.href = urlOf(prev.id); pager.append(a); } else pager.append(el('span'));
+    if (next) { const a = el('a', '', '다음: ' + next.title); a.href = urlOf(next.id); pager.append(a); }
     frag.append(pager);
 
     main.replaceChildren(frag);
     applyCover();
-    document.title = ch.title + ' - ' + BOOK.title;
+    document.title = ch.id === pageCh ? baseTitle : ch.title + ' - ' + BOOK.title;
     nav.querySelectorAll('a').forEach(a => {
       if (a.dataset.id === ch.id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
   }
 
   function buildNav() {
+    nav.replaceChildren();
     let lastPart = null;
     chapters.forEach(ch => {
       if (ch.part !== lastPart && ch.part) nav.append(el('p', 'part', ch.part));
       lastPart = ch.part;
       const a = el('a', '', ch.title);
-      a.href = '#/' + ch.id;
+      a.href = urlOf(ch.id);
       a.dataset.id = ch.id;
       nav.append(a);
     });
@@ -376,7 +386,7 @@
         t.id = 'hit-' + e.id;
         const from = el('span', 'hit-from');
         const a = el('a', '', e.ch.title + '에서 보기');
-        a.href = '#/' + e.ch.id + '/w-' + e.id;
+        a.href = anchorHref(e.ch.id, 'w-' + e.id);
         from.append(a);
         t.insertBefore(from, t.querySelector('.mark'));
         grid.append(t);
@@ -391,19 +401,23 @@
 
   /* ---------- routing ---------- */
   function route() {
+    // old links look like #/c3 or #/c3/w-12-0; chapter pages use #h-… and #w-…
     const m = location.hash.match(/^#\/(c\d+)(?:\/([\w-]+))?$/);
-    const ch = m && chapters.find(c => c.id === m[1]);
-    if (!ch) { location.replace('#/c1'); return; }
+    let ch = m && chapters.find(c => c.id === m[1]);
+    let anchor = m ? m[2] : decodeURIComponent(location.hash.slice(1));
+    if (ch && PAGES[ch.id]) {
+      if (ch.id !== pageCh) { location.replace(urlOf(ch.id, anchor)); return; }
+      history.replaceState(null, '', urlOf(ch.id, anchor));
+    }
+    if (!ch) ch = chapters.find(c => c.id === pageCh) || chapters[0];
     if (input.value) input.value = '';
-    if (currentId !== ch.id) { renderChapter(ch); window.scrollTo(0, 0); }
+    if (currentId !== ch.id) { renderChapter(ch); if (!anchor) window.scrollTo(0, 0); }
     document.body.classList.remove('nav-open');
     menuBtn.setAttribute('aria-expanded', 'false');
-    if (m[2]) {
-      const target = document.getElementById(m[2]);
-      if (target) {
-        target.scrollIntoView({ block: m[2].startsWith('w-') ? 'center' : 'start' });
-        if (m[2].startsWith('w-')) { target.classList.remove('flash'); void target.offsetWidth; target.classList.add('flash'); }
-      }
+    const target = anchor && document.getElementById(anchor);
+    if (target) {
+      target.scrollIntoView({ block: anchor.startsWith('w-') ? 'center' : 'start' });
+      if (anchor.startsWith('w-')) { target.classList.remove('flash'); void target.offsetWidth; target.classList.add('flash'); }
     } else {
       main.focus({ preventScroll: true });
     }
