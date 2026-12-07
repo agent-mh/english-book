@@ -1,0 +1,10 @@
+﻿*.docx
+*.zip
+notes/
+CLAUDE.md
+__pycache__/
+.review/
+
+# public 저장소에는 README.md 외의 md 파일을 넣지 않음
+*.md
+!README.md
